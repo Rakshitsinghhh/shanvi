@@ -44,6 +44,17 @@ app.post('/api/debug/analyze', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Practical 14: Testing & Security Suite running on http://localhost:${PORT}`);
-});
+// Vercel service rewrites preserve the public request path.
+// The same app also accepts unprefixed paths for standalone local runs.
+const service = express();
+service.disable('x-powered-by');
+app.disable('x-powered-by');
+service.use('/practical-14', app);
+service.use(app);
+module.exports = service;
+
+if (require.main === module) {
+  service.listen(PORT, () => {
+    console.log(`Practical 14: Testing & Security Suite running on http://localhost:${PORT}`);
+  });
+}

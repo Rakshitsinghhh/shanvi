@@ -3,6 +3,13 @@
   "version": "1.0.0",
   "description": "EduSphere AI: Complete Full Stack AI-enabled Academic Platform",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "dependencies": { "express": "^4.18.2" }
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": "22.x"
+  }
 }

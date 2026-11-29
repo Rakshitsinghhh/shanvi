@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    if (location.pathname === '/practical-13') {
+      const base = document.createElement('base');
+      base.href = '/practical-13/';
+      document.head.appendChild(base);
+    }
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CloudDeploy | Version Control & Multi-Cloud Deployment</title>
@@ -63,7 +70,7 @@
 
       <div class="card">
         <h2><i class="fas fa-heartbeat"></i> Live Endpoint Telemetry</h2>
-        <button class="btn btn-primary mb-3" onclick="checkHealth()"><i class="fas fa-sync"></i> Query /api/health</button>
+        <button class="btn btn-primary mb-3" onclick="checkHealth()"><i class="fas fa-sync"></i> Query health endpoint</button>
         <pre id="telemetryOutput" class="code-box">// Telemetry payload will display here...</pre>
       </div>
     </div>
@@ -72,7 +79,7 @@
   <script>
     async function checkHealth() {
       try {
-        const res = await fetch('/api/health');
+        const res = await fetch('api/health');
         const data = await res.json();
         document.getElementById('healthStatus').textContent = data.status;
         document.getElementById('uptime').textContent = `${Math.floor(data.uptime)}s`;

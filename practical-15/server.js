@@ -43,7 +43,18 @@ app.post('/api/ai/quiz', (req, res) => {
   res.json({ topic: topic || 'Web Engineering', quiz });
 });
 
-app.listen(PORT, () => {
-  console.log(`Practical 15: Capstone Full Stack App running on http://localhost:${PORT}`);
-  console.log(`Student: Shanvi (Roll: 23BCON1740) | JECRC University`);
-});
+// Vercel service rewrites preserve the public request path.
+// The same app also accepts unprefixed paths for standalone local runs.
+const service = express();
+service.disable('x-powered-by');
+app.disable('x-powered-by');
+service.use('/practical-15', app);
+service.use(app);
+module.exports = service;
+
+if (require.main === module) {
+  service.listen(PORT, () => {
+    console.log(`Practical 15: Capstone Full Stack App running on http://localhost:${PORT}`);
+    console.log(`Student: Shanvi (Roll: 23BCON1740) | JECRC University`);
+  });
+}

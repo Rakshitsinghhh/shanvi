@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    if (location.pathname === '/practical-04') {
+      const base = document.createElement('base');
+      base.href = '/practical-04/';
+      document.head.appendChild(base);
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JECRC TechPortal | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> JECRC <span>TechPortal</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="about.html" class="nav-link ">About</a>
+        <a href="courses.html" class="nav-link ">Courses</a>
+        <a href="contact.html" class="nav-link ">Admissions & Contact</a>
+      </div>
+      <div class="student-info">Shanvi | 23BCON1740</div>
+    </div>
+  </nav>
+
+
+  <section class="hero-banner">
+    <div class="hero-text">
+      <span class="tag">Empowering Future Engineers</span>
+      <h1>Welcome to JECRC Advanced Computing & AI Hub</h1>
+      <p>Discover world-class research facilities, industry-aligned curricula, and hands-on laboratory experiences in Generative AI, Cloud Computing, and Full Stack Engineering.</p>
+      <div class="hero-actions">
+        <a href="courses.html" class="btn btn-primary">Browse Courses</a>
+        <a href="contact.html" class="btn btn-secondary">Apply for Admission</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="container">
+      <h2 class="title">Campus Highlights</h2>
+      <div class="grid-3">
+        <div class="card">
+          <i class="fas fa-microchip icon"></i>
+          <h3>Next-Gen AI Labs</h3>
+          <p>Equipped with GPU workstations and cloud sandboxes for deep learning, NLP, and prompt development.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-handshake icon"></i>
+          <h3>Industry Partnerships</h3>
+          <p>Strategic tie-ups with global tech leaders ensuring direct internship pipelines and mentoring.</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-trophy icon"></i>
+          <h3>Excellence in Placements</h3>
+          <p>Consistent record of top-tier placement offers across leading tech conglomerates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="footer">
+    <div class="footer-container">
+      <p>© 2026 <strong>JECRC University</strong> TechPortal. All rights reserved.</p>
+      <p class="sub">Prepared by Shanvi (Roll: 23BCON1740) | Web Development Using AI Lab</p>
+    </div>
+  </footer>
+
+</body>
+</html>

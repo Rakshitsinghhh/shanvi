@@ -4,11 +4,17 @@
   "description": "All 15 Web Development Using AI Lab Practicals — Shanvi (23BCON1740)",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js"
+    "start": "node local-server.js",
+    "dev": "node local-server.js",
+    "test": "node --test tests/smoke.test.js",
+    "dev:vercel": "vercel dev",
+    "sync:static": "node scripts/sync-static.js"
   },
   "author": "Shanvi (23BCON1740)",
   "dependencies": {
     "express": "^5.3.0"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

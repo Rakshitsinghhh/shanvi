@@ -38,7 +38,7 @@ loginForm.addEventListener('submit', async (e) => {
   const password = document.getElementById('loginPassword').value;
 
   try {
-    const res = await fetch('/api/auth/login', {
+    const res = await fetch('api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, password })
@@ -68,7 +68,7 @@ registerForm.addEventListener('submit', async (e) => {
   };
 
   try {
-    const res = await fetch('/api/auth/register', {
+    const res = await fetch('api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -112,7 +112,7 @@ document.getElementById('logoutBtn').addEventListener('click', () => {
 document.getElementById('verifyProfileBtn').addEventListener('click', async () => {
   const out = document.getElementById('apiResponse');
   try {
-    const res = await fetch('/api/auth/profile', {
+    const res = await fetch('api/auth/profile', {
       headers: { 'Authorization': `Bearer ${authToken}` }
     });
     const data = await res.json();
@@ -124,7 +124,7 @@ document.getElementById('verifyProfileBtn').addEventListener('click', async () =
 
 // Auto check existing token
 if (authToken) {
-  fetch('/api/auth/profile', { headers: { 'Authorization': `Bearer ${authToken}` } })
+  fetch('api/auth/profile', { headers: { 'Authorization': `Bearer ${authToken}` } })
     .then(r => r.json())
     .then(d => {
       if (d.user) showDashboard(d.user);

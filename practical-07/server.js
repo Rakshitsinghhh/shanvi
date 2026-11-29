@@ -72,7 +72,18 @@ app.delete('/api/courses/:id', (req, res) => {
   res.status(200).json({ success: true, message: 'Course deleted', data: deleted[0] });
 });
 
-app.listen(PORT, () => {
-  console.log(`Practical 07: REST API Server running on http://localhost:${PORT}`);
-  console.log(`Open in browser to use interactive API tester and documentation`);
-});
+// Vercel service rewrites preserve the public request path.
+// The same app also accepts unprefixed paths for standalone local runs.
+const service = express();
+service.disable('x-powered-by');
+app.disable('x-powered-by');
+service.use('/practical-07', app);
+service.use(app);
+module.exports = service;
+
+if (require.main === module) {
+  service.listen(PORT, () => {
+    console.log(`Practical 07: REST API Server running on http://localhost:${PORT}`);
+    console.log(`Open in browser to use interactive API tester and documentation`);
+  });
+}

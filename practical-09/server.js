@@ -34,6 +34,17 @@ app.post('/api/generate', async (req, res) => {
   }, 400);
 });
 
-app.listen(PORT, () => {
-  console.log(`Practical 09: AI Text Generator running on http://localhost:${PORT}`);
-});
+// Vercel service rewrites preserve the public request path.
+// The same app also accepts unprefixed paths for standalone local runs.
+const service = express();
+service.disable('x-powered-by');
+app.disable('x-powered-by');
+service.use('/practical-09', app);
+service.use(app);
+module.exports = service;
+
+if (require.main === module) {
+  service.listen(PORT, () => {
+    console.log(`Practical 09: AI Text Generator running on http://localhost:${PORT}`);
+  });
+}

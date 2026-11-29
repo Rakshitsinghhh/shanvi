@@ -10,7 +10,7 @@ const statAttendance = document.getElementById('statAttendance');
 async function loadStudents() {
   const query = searchInput.value;
   const dept = deptFilter.value;
-  const res = await fetch(`/api/students?search=${encodeURIComponent(query)}&dept=${encodeURIComponent(dept)}`);
+  const res = await fetch(`api/students?search=${encodeURIComponent(query)}&dept=${encodeURIComponent(dept)}`);
   const data = await res.json();
   renderTable(data);
   updateStats(data);
@@ -64,7 +64,7 @@ form.addEventListener('submit', async (e) => {
     attendance: document.getElementById('attendance').value
   };
 
-  await fetch('/api/students', {
+  await fetch('api/students', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
@@ -76,7 +76,7 @@ form.addEventListener('submit', async (e) => {
 
 window.deleteStudent = async function(id) {
   if (confirm('Delete this student record?')) {
-    await fetch(`/api/students/${id}`, { method: 'DELETE' });
+    await fetch(`api/students/${id}`, { method: 'DELETE' });
     loadStudents();
   }
 };

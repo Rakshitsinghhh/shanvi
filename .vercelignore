@@ -1,0 +1,9 @@
+node_modules
+.vercel
+*.docx
+*.pdf
+shanvi_files/
+build_full_lab_record_docx.py
+build_shanvi_lab_file_docx.py
+.env
+.env.*

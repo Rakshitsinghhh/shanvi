@@ -119,8 +119,26 @@ app.get('/api/auth/profile', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Practical 06: Auth Server running on http://localhost:${PORT}`);
-  console.log(`Demo Student Login: shanvi@jecrc.edu.in | password123`);
-  console.log(`Demo Admin Login: admin@jecrc.edu.in | admin123`);
+// Retain the logout endpoint previously implemented in the root server.
+app.post('/api/auth/logout', (req, res) => {
+  const auth = req.headers.authorization || '';
+  if (auth.startsWith('Bearer ')) activeTokens.delete(auth.slice(7));
+  res.json({ message: 'Logged out successfully.' });
 });
+
+// Vercel service rewrites preserve the public request path.
+// The same app also accepts unprefixed paths for standalone local runs.
+const service = express();
+service.disable('x-powered-by');
+app.disable('x-powered-by');
+service.use('/practical-06', app);
+service.use(app);
+module.exports = service;
+
+if (require.main === module) {
+  service.listen(PORT, () => {
+    console.log(`Practical 06: Auth Server running on http://localhost:${PORT}`);
+    console.log(`Demo Student Login: shanvi@jecrc.edu.in | password123`);
+    console.log(`Demo Admin Login: admin@jecrc.edu.in | admin123`);
+  });
+}

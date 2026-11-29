@@ -9,46 +9,63 @@
       "name": "1. Get All Courses",
       "request": {
         "method": "GET",
-        "url": "http://localhost:3007/api/courses"
+        "url": "{{baseUrl}}/api/courses"
       }
     },
     {
       "name": "2. Get Single Course by ID",
       "request": {
         "method": "GET",
-        "url": "http://localhost:3007/api/courses/101"
+        "url": "{{baseUrl}}/api/courses/101"
       }
     },
     {
       "name": "3. Create Course",
       "request": {
         "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"code\": \"AI-705\",\n  \"title\": \"Generative AI Architectures\",\n  \"instructor\": \"Shanvi\",\n  \"credits\": 4\n}"
         },
-        "url": "http://localhost:3007/api/courses"
+        "url": "{{baseUrl}}/api/courses"
       }
     },
     {
       "name": "4. Update Course",
       "request": {
         "method": "PUT",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
         "body": {
           "mode": "raw",
           "raw": "{\n  \"credits\": 4,\n  \"enrolled\": 85\n}"
         },
-        "url": "http://localhost:3007/api/courses/101"
+        "url": "{{baseUrl}}/api/courses/101"
       }
     },
     {
       "name": "5. Delete Course",
       "request": {
         "method": "DELETE",
-        "url": "http://localhost:3007/api/courses/103"
+        "url": "{{baseUrl}}/api/courses/103"
       }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/practical-07",
+      "type": "string"
     }
   ]
 }

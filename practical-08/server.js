@@ -74,6 +74,17 @@ app.delete('/api/students/:id', (req, res) => {
   res.json({ message: 'Record deleted', data: removed[0] });
 });
 
-app.listen(PORT, () => {
-  console.log(`Practical 08: Student Management System running on http://localhost:${PORT}`);
-});
+// Vercel service rewrites preserve the public request path.
+// The same app also accepts unprefixed paths for standalone local runs.
+const service = express();
+service.disable('x-powered-by');
+app.disable('x-powered-by');
+service.use('/practical-08', app);
+service.use(app);
+module.exports = service;
+
+if (require.main === module) {
+  service.listen(PORT, () => {
+    console.log(`Practical 08: Student Management System running on http://localhost:${PORT}`);
+  });
+}

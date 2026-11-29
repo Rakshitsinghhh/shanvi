@@ -23,7 +23,7 @@ const noteForm = document.getElementById('noteForm');
 const notesList = document.getElementById('notesList');
 
 async function loadNotes() {
-  const res = await fetch('/api/notes');
+  const res = await fetch('api/notes');
   const data = await res.json();
   notesList.innerHTML = '';
   data.forEach(n => {
@@ -45,7 +45,7 @@ noteForm.addEventListener('submit', async (e) => {
   const title = document.getElementById('noteTitle').value;
   const content = document.getElementById('noteContent').value;
 
-  await fetch('/api/notes', {
+  await fetch('api/notes', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ title, content })
@@ -64,7 +64,7 @@ genQuizBtn.addEventListener('click', async () => {
   const topic = quizTopic.value.trim() || 'Full Stack Web Development & AI';
   quizTopic.value = topic;
 
-  const res = await fetch('/api/ai/quiz', {
+  const res = await fetch('api/ai/quiz', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ topic })

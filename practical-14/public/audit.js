@@ -2,7 +2,7 @@ document.getElementById('runTestsBtn').addEventListener('click', async () => {
   const list = document.getElementById('testList');
   list.innerHTML = '<p class="placeholder-text"><i class="fas fa-spinner fa-spin"></i> Running assertion pipeline...</p>';
 
-  const res = await fetch('/api/test/run');
+  const res = await fetch('api/test/run');
   const data = await res.json();
 
   list.innerHTML = '';
@@ -26,7 +26,7 @@ document.getElementById('debugBtn').addEventListener('click', async () => {
   out.style.display = 'block';
   out.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing code vulnerability...';
 
-  const res = await fetch('/api/debug/analyze', {
+  const res = await fetch('api/debug/analyze', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ code })

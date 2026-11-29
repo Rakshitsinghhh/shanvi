@@ -1,6 +1,10 @@
 # API Documentation: Academic Course Management Service
 **Author:** Shanvi (Roll No: 23BCON1740)  
-**Base URL:** `http://localhost:3007/api`
+**Base URL (combined project):** `http://localhost:3000/practical-07/api`
+
+**Standalone:** `http://localhost:3007/api`
+
+**Vercel:** `https://YOUR-PROJECT.vercel.app/practical-07/api`
 
 ## Endpoints Summary
 

@@ -7,6 +7,41 @@
 
 ---
 
+## Deploy the complete repository on Vercel
+
+The root `vercel.json` configures **10 services**, covering all 15 practicals on one domain. The six frontend-only practicals (01–04, 11–12) are served by the `app` service. The other nine are independent Express services. All practicals are public by design; there are no backend-to-backend calls, so no service bindings or custom environment variables are needed for the existing demos.
+
+### Run and test locally (Node.js 22)
+
+```bash
+npm ci
+npm test
+npm start
+```
+
+Open `http://localhost:3000/` for the complete dashboard. Individual Express practicals can still run with `npm ci` and `npm start` inside their directories on their original ports. Static practicals can still be opened directly. If editing a static practical, run `npm run sync:static` to refresh its deployed copy in `public/` before committing.
+
+### Deploy with Vercel
+
+1. Push the extracted repository contents to GitHub (the repository root must contain `vercel.json` and `package.json`).
+2. Import the repository at https://vercel.com/new. Leave Root Directory set to the repository root (`.`); do not select an individual practical. Use Node.js 22.
+3. Vercel Services must be available to your account/project. Do not override the individual service framework/build settings at the project level. The root config defines them.
+4. Deploy a preview and open the dashboard and all 15 practicals. For CLI deployment, use the commands below.
+
+```bash
+npm install -g vercel@latest
+vercel login
+vercel link
+vercel dev
+vercel
+# After checking the preview:
+vercel --prod
+```
+
+For architecture, routes, validation scope and demo limitations, see `VERCEL_DEPLOYMENT.md`.
+
+---
+
 ## 📄 Word Lab File
 The complete formatted Word document is ready:
 - **File Name:** [`Web_Development_Using_AI_Lab_File_Shanvi_Singh_23BCON1740.docx`](file:///home/shanvi/projects/practical/Web_Development_Using_AI_Lab_File_Shanvi_Singh_23BCON1740.docx)

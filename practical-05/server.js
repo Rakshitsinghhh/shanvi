@@ -75,9 +75,20 @@ app.delete('/api/products/:id', (req, res) => {
   res.json({ message: 'Deleted successfully', item: deleted[0] });
 });
 
-app.listen(PORT, () => {
-  console.log(`=======================================================`);
-  console.log(` Practical 05: CRUD App running on http://localhost:${PORT}`);
-  console.log(` Student: Shanvi | Roll: 23BCON1740`);
-  console.log(`=======================================================`);
-});
+// Vercel service rewrites preserve the public request path.
+// The same app also accepts unprefixed paths for standalone local runs.
+const service = express();
+service.disable('x-powered-by');
+app.disable('x-powered-by');
+service.use('/practical-05', app);
+service.use(app);
+module.exports = service;
+
+if (require.main === module) {
+  service.listen(PORT, () => {
+    console.log(`=======================================================`);
+    console.log(` Practical 05: CRUD App running on http://localhost:${PORT}`);
+    console.log(` Student: Shanvi | Roll: 23BCON1740`);
+    console.log(`=======================================================`);
+  });
+}

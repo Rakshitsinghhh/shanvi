@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    if (location.pathname === '/practical-03') {
+      const base = document.createElement('base');
+      base.href = '/practical-03/';
+      document.head.appendChild(base);
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartTask AI | Interactive DOM Productivity Board</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <i class="fas fa-tasks-alt"></i>
+        <h1>SmartTask <span>Interactive Hub</span></h1>
+      </div>
+      <div class="student-pill">
+        <span>Shanvi (23BCON1740)</span>
+      </div>
+    </header>
+
+    <!-- Top Controls: Stats & AI Generator -->
+    <section class="dashboard-banner">
+      <div class="stats-card">
+        <div class="stat-item">
+          <h2 id="totalTasksCount">0</h2>
+          <p>Total Tasks</p>
+        </div>
+        <div class="stat-item">
+          <h2 id="completedTasksCount">0</h2>
+          <p>Completed</p>
+        </div>
+        <div class="stat-item">
+          <h2 id="completionRate">0%</h2>
+          <p>Efficiency</p>
+        </div>
+      </div>
+      <div class="ai-assist-box">
+        <h3><i class="fas fa-magic"></i> AI Task Suggestions</h3>
+        <p>Dynamically generate intelligent student tasks using DOM manipulation script.</p>
+        <button id="generateAITasksBtn" class="btn btn-ai">
+          <i class="fas fa-bolt"></i> Generate Smart Tasks
+        </button>
+      </div>
+    </section>
+
+    <!-- Task Creation & Filter -->
+    <main class="main-content">
+      <section class="task-form-section">
+        <h3>Add New Task</h3>
+        <form id="taskForm">
+          <div class="form-row">
+            <input type="text" id="taskTitle" placeholder="What needs to be accomplished?" required>
+            <select id="taskPriority">
+              <option value="High">Priority: High</option>
+              <option value="Medium" selected>Priority: Medium</option>
+              <option value="Low">Priority: Low</option>
+            </select>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Task</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Filter Controls -->
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">In Progress</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Filter tasks by title...">
+        </div>
+      </div>
+
+      <!-- Task List Container -->
+      <div class="task-list-wrapper">
+        <ul id="taskList" class="task-list">
+          <!-- Dynamically populated via DOM Manipulation -->
+        </ul>
+        <div id="emptyState" class="empty-state">
+          <i class="fas fa-clipboard-list"></i>
+          <p>No tasks found. Add a task above or click "Generate Smart Tasks"!</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>Demonstration of DOM Selection, Dynamic Event Binding, LocalStorage, and Node Mutation</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

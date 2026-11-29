@@ -16,7 +16,7 @@ let isEditing = false;
 // Fetch and display products
 async function loadProducts(query = '') {
   try {
-    const res = await fetch(`/api/products${query ? '?search=' + encodeURIComponent(query) : ''}`);
+    const res = await fetch(`api/products${query ? '?search=' + encodeURIComponent(query) : ''}`);
     const products = await res.json();
     renderTable(products);
   } catch (err) {
@@ -68,14 +68,14 @@ form.addEventListener('submit', async (e) => {
 
   if (isEditing) {
     const id = idInput.value;
-    await fetch(`/api/products/${id}`, {
+    await fetch(`api/products/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
     resetForm();
   } else {
-    await fetch('/api/products', {
+    await fetch('api/products', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -112,7 +112,7 @@ function resetForm() {
 
 window.deleteProduct = async function(id) {
   if (confirm('Are you sure you want to delete this product?')) {
-    await fetch(`/api/products/${id}`, { method: 'DELETE' });
+    await fetch(`api/products/${id}`, { method: 'DELETE' });
     loadProducts(searchInput.value);
   }
 };

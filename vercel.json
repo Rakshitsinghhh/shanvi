@@ -1,0 +1,344 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "express",
+      "entrypoint": "server.js",
+      "devCommand": "node server.js"
+    },
+    "practical-05": {
+      "root": "practical-05",
+      "framework": "express",
+      "entrypoint": "server.js"
+    },
+    "practical-06": {
+      "root": "practical-06",
+      "framework": "express",
+      "entrypoint": "server.js"
+    },
+    "practical-07": {
+      "root": "practical-07",
+      "framework": "express",
+      "entrypoint": "server.js"
+    },
+    "practical-08": {
+      "root": "practical-08",
+      "framework": "express",
+      "entrypoint": "server.js"
+    },
+    "practical-09": {
+      "root": "practical-09",
+      "framework": "express",
+      "entrypoint": "server.js"
+    },
+    "practical-10": {
+      "root": "practical-10",
+      "framework": "express",
+      "entrypoint": "server.js"
+    },
+    "practical-13": {
+      "root": "practical-13",
+      "framework": "express",
+      "entrypoint": "server.js"
+    },
+    "practical-14": {
+      "root": "practical-14",
+      "framework": "express",
+      "entrypoint": "server.js"
+    },
+    "practical-15": {
+      "root": "practical-15",
+      "framework": "express",
+      "entrypoint": "server.js"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/practical-01",
+      "destination": {
+        "service": "app",
+        "path": "/practical-01/index.html"
+      }
+    },
+    {
+      "source": "/practical-01/",
+      "destination": {
+        "service": "app",
+        "path": "/practical-01/index.html"
+      }
+    },
+    {
+      "source": "/practical-02",
+      "destination": {
+        "service": "app",
+        "path": "/practical-02/index.html"
+      }
+    },
+    {
+      "source": "/practical-02/",
+      "destination": {
+        "service": "app",
+        "path": "/practical-02/index.html"
+      }
+    },
+    {
+      "source": "/practical-03",
+      "destination": {
+        "service": "app",
+        "path": "/practical-03/index.html"
+      }
+    },
+    {
+      "source": "/practical-03/",
+      "destination": {
+        "service": "app",
+        "path": "/practical-03/index.html"
+      }
+    },
+    {
+      "source": "/practical-04",
+      "destination": {
+        "service": "app",
+        "path": "/practical-04/index.html"
+      }
+    },
+    {
+      "source": "/practical-04/",
+      "destination": {
+        "service": "app",
+        "path": "/practical-04/index.html"
+      }
+    },
+    {
+      "source": "/practical-05",
+      "destination": {
+        "service": "practical-05",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-05/",
+      "destination": {
+        "service": "practical-05",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-05/:path*",
+      "destination": {
+        "service": "practical-05",
+        "path": "/:path*"
+      }
+    },
+    {
+      "source": "/practical-06",
+      "destination": {
+        "service": "practical-06",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-06/",
+      "destination": {
+        "service": "practical-06",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-06/:path*",
+      "destination": {
+        "service": "practical-06",
+        "path": "/:path*"
+      }
+    },
+    {
+      "source": "/practical-07",
+      "destination": {
+        "service": "practical-07",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-07/",
+      "destination": {
+        "service": "practical-07",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-07/:path*",
+      "destination": {
+        "service": "practical-07",
+        "path": "/:path*"
+      }
+    },
+    {
+      "source": "/practical-08",
+      "destination": {
+        "service": "practical-08",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-08/",
+      "destination": {
+        "service": "practical-08",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-08/:path*",
+      "destination": {
+        "service": "practical-08",
+        "path": "/:path*"
+      }
+    },
+    {
+      "source": "/practical-09",
+      "destination": {
+        "service": "practical-09",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-09/",
+      "destination": {
+        "service": "practical-09",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-09/:path*",
+      "destination": {
+        "service": "practical-09",
+        "path": "/:path*"
+      }
+    },
+    {
+      "source": "/practical-10",
+      "destination": {
+        "service": "practical-10",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-10/",
+      "destination": {
+        "service": "practical-10",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-10/:path*",
+      "destination": {
+        "service": "practical-10",
+        "path": "/:path*"
+      }
+    },
+    {
+      "source": "/practical-11",
+      "destination": {
+        "service": "app",
+        "path": "/practical-11/index.html"
+      }
+    },
+    {
+      "source": "/practical-11/",
+      "destination": {
+        "service": "app",
+        "path": "/practical-11/index.html"
+      }
+    },
+    {
+      "source": "/practical-12",
+      "destination": {
+        "service": "app",
+        "path": "/practical-12/index.html"
+      }
+    },
+    {
+      "source": "/practical-12/",
+      "destination": {
+        "service": "app",
+        "path": "/practical-12/index.html"
+      }
+    },
+    {
+      "source": "/practical-13",
+      "destination": {
+        "service": "practical-13",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-13/",
+      "destination": {
+        "service": "practical-13",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-13/:path*",
+      "destination": {
+        "service": "practical-13",
+        "path": "/:path*"
+      }
+    },
+    {
+      "source": "/practical-14",
+      "destination": {
+        "service": "practical-14",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-14/",
+      "destination": {
+        "service": "practical-14",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-14/:path*",
+      "destination": {
+        "service": "practical-14",
+        "path": "/:path*"
+      }
+    },
+    {
+      "source": "/practical-15",
+      "destination": {
+        "service": "practical-15",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-15/",
+      "destination": {
+        "service": "practical-15",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/practical-15/:path*",
+      "destination": {
+        "service": "practical-15",
+        "path": "/:path*"
+      }
+    },
+    {
+      "source": "/",
+      "destination": {
+        "service": "app",
+        "path": "/index.html"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
+  ]
+}

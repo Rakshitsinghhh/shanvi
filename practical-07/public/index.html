@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    if (location.pathname === '/practical-07') {
+      const base = document.createElement('base');
+      base.href = '/practical-07/';
+      document.head.appendChild(base);
+    }
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RESTful API Explorer & Postman Docs</title>
@@ -28,7 +35,7 @@
           <div class="ep-header">
             <span class="badge get">GET</span>
             <code>/api/courses</code>
-            <button class="btn btn-sm" onclick="testEndpoint('GET', '/api/courses')">Send</button>
+            <button class="btn btn-sm" onclick="testEndpoint('GET', 'api/courses')">Send</button>
           </div>
           <p>Fetch all available courses</p>
         </div>
@@ -37,7 +44,7 @@
           <div class="ep-header">
             <span class="badge get">GET</span>
             <code>/api/courses/101</code>
-            <button class="btn btn-sm" onclick="testEndpoint('GET', '/api/courses/101')">Send</button>
+            <button class="btn btn-sm" onclick="testEndpoint('GET', 'api/courses/101')">Send</button>
           </div>
           <p>Get single course details by ID</p>
         </div>
@@ -64,7 +71,7 @@
           <div class="ep-header">
             <span class="badge delete">DELETE</span>
             <code>/api/courses/103</code>
-            <button class="btn btn-sm" onclick="testEndpoint('DELETE', '/api/courses/103')">Send</button>
+            <button class="btn btn-sm" onclick="testEndpoint('DELETE', 'api/courses/103')">Send</button>
           </div>
           <p>Remove course from catalog</p>
         </div>
@@ -84,6 +91,11 @@
   </div>
 
   <script>
+    // Display the actual public API path while keeping calls portable.
+    document.querySelectorAll(".endpoint-item code").forEach(element => {
+      element.textContent = new URL(element.textContent.replace(/^\//, ""), document.baseURI).pathname;
+    });
+
     async function testEndpoint(method, url, body = null) {
       const statusBadge = document.getElementById('statusCode');
       const responseBox = document.getElementById('responseJson');
@@ -110,7 +122,7 @@
     }
 
     function testPost() {
-      testEndpoint('POST', '/api/courses', {
+      testEndpoint('POST', 'api/courses', {
         code: 'AI-705',
         title: 'Generative AI Applications',
         instructor: 'Shanvi',
@@ -119,7 +131,7 @@
     }
 
     function testPut() {
-      testEndpoint('PUT', '/api/courses/101', {
+      testEndpoint('PUT', 'api/courses/101', {
         credits: 4,
         enrolled: 75
       });
