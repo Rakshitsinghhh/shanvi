@@ -9,7 +9,7 @@
 
 ## Deploy the complete repository on Vercel
 
-The root `vercel.json` configures **10 services**, covering all 15 practicals on one domain. The six frontend-only practicals (01–04, 11–12) are served by the `app` service. The other nine are independent Express services. All practicals are public by design; there are no backend-to-backend calls, so no service bindings or custom environment variables are needed for the existing demos.
+The root `vercel.json` configures **10 services**, covering all 15 practicals on one domain. The six frontend-only practicals (01–04, 11–12) are served by the `app` service. The other nine are independent Express services. Vercel service identifiers spell out the numbers (for example, `practical-five`), while directories and public paths retain digits (`practical-05`). All practicals are public by design; there are no backend-to-backend calls, so no service bindings or custom environment variables are needed for the existing demos.
 
 ### Run and test locally (Node.js 22)
 

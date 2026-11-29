@@ -5,17 +5,17 @@
 | Service | Root | Public path(s) | Internal bindings |
 |---|---|---|---|
 | app | . | /, /practical-01/, /practical-02/, /practical-03/, /practical-04/, /practical-11/, /practical-12/ | None |
-| practical-05 | practical-05 | /practical-05/ | None |
-| practical-06 | practical-06 | /practical-06/ | None |
-| practical-07 | practical-07 | /practical-07/ | None |
-| practical-08 | practical-08 | /practical-08/ | None |
-| practical-09 | practical-09 | /practical-09/ | None |
-| practical-10 | practical-10 | /practical-10/ | None |
-| practical-13 | practical-13 | /practical-13/ | None |
-| practical-14 | practical-14 | /practical-14/ | None |
-| practical-15 | practical-15 | /practical-15/ | None |
+| practical-five | practical-05 | /practical-05/ | None |
+| practical-six | practical-06 | /practical-06/ | None |
+| practical-seven | practical-07 | /practical-07/ | None |
+| practical-eight | practical-08 | /practical-08/ | None |
+| practical-nine | practical-09 | /practical-09/ | None |
+| practical-ten | practical-10 | /practical-10/ | None |
+| practical-thirteen | practical-13 | /practical-13/ | None |
+| practical-fourteen | practical-14 | /practical-14/ | None |
+| practical-fifteen | practical-15 | /practical-15/ | None |
 
-All ten services are public because the original dashboard links to every practical. No services are internal-only. Confirm this exposure before using a public production URL. The six static practicals do not require their own Express service. No binding is necessary: all nine server applications implement their own APIs and do not make HTTP calls to each other. Browser requests use relative `api/...` URLs. Public API paths are `/practical-XX/api/...`, not the old root `/api/...` paths. The Postman collection now uses a configurable baseUrl.
+Service identifiers use alphabetic words rather than digits to comply with the Vercel service-name pattern. Folder names and public URLs are unchanged. All ten services are public because the original dashboard links to every practical. No services are internal-only. Confirm this exposure before using a public production URL. The six static practicals do not require their own Express service. No binding is necessary: all nine server applications implement their own APIs and do not make HTTP calls to each other. Browser requests use relative `api/...` URLs. Public API paths are `/practical-XX/api/...`, not the old root `/api/...` paths. The Postman collection now uses a configurable baseUrl.
 
 ## Routing details
 

@@ -5,6 +5,7 @@ const path = require('node:path');
 const config = require('../vercel.json');
 const services = Object.fromEntries(Object.entries(config.services).map(([name, info]) => [name, require(path.resolve(__dirname, '..', info.root, info.entrypoint))]));
 const root = services.app;
+const serviceName = folder => Object.keys(config.services).find(name => config.services[name].root === folder);
 const all = Array.from({length:15}, (_,i)=>String(i+1).padStart(2,'0'));
 const full = ['05','06','07','08','09','10','13','14','15'];
 async function listen(app, fn) {
@@ -21,16 +22,18 @@ function publicHtml(n) {return full.includes(n)?`practical-${n}/public/index.htm
 
 test('config contains ten services, all practical homepages and a final root catch-all',()=>{
   assert.equal(Object.keys(config.services).length,10);
+  for (const name of Object.keys(config.services)) assert.match(name,/^[a-z]([a-z_-]*[a-z])?$/);
+  for (const {destination} of config.rewrites) assert.ok(Object.hasOwn(config.services,destination.service));
   assert.deepEqual(config.rewrites.at(-1),{source:'/(.*)',destination:{service:'app'}});
   for(const n of all) {
     const name=`practical-${n}`;
     for(const suffix of ['', '/']) {
       const dest=config.rewrites.find(r=>r.source===`/${name}${suffix}`).destination;
-      assert.equal(dest.service,full.includes(n)?name:'app');
+      assert.equal(dest.service,full.includes(n)?serviceName(name):'app');
       assert.equal(dest.path,full.includes(n)?'/index.html':`/${name}/index.html`);
       assert.ok(fs.existsSync(path.resolve(__dirname,'..',publicHtml(n))));
     }
-    if(full.includes(n)) assert.deepEqual(config.rewrites.find(r=>r.source===`/${name}/:path*`).destination,{service:name,path:'/:path*'});
+    if(full.includes(n)) assert.deepEqual(config.rewrites.find(r=>r.source===`/${name}/:path*`).destination,{service:serviceName(name),path:'/:path*'});
   }
 });
 
@@ -95,7 +98,7 @@ const cases={
 };
 for(const n of full) test(`Practical ${n}: original forwarded path and standalone API both work`,async()=>{
   const name=`practical-${n}`;
-  await listen(services[name],async b=>{
+  await listen(services[serviceName(name)],async b=>{
     for(const p of [`/${name}`,'']) {
       await call(b,p+'/');
       await call(b,p+'/style.css');

@@ -7,47 +7,47 @@
       "entrypoint": "server.js",
       "devCommand": "node server.js"
     },
-    "practical-05": {
+    "practical-five": {
       "root": "practical-05",
       "framework": "express",
       "entrypoint": "server.js"
     },
-    "practical-06": {
+    "practical-six": {
       "root": "practical-06",
       "framework": "express",
       "entrypoint": "server.js"
     },
-    "practical-07": {
+    "practical-seven": {
       "root": "practical-07",
       "framework": "express",
       "entrypoint": "server.js"
     },
-    "practical-08": {
+    "practical-eight": {
       "root": "practical-08",
       "framework": "express",
       "entrypoint": "server.js"
     },
-    "practical-09": {
+    "practical-nine": {
       "root": "practical-09",
       "framework": "express",
       "entrypoint": "server.js"
     },
-    "practical-10": {
+    "practical-ten": {
       "root": "practical-10",
       "framework": "express",
       "entrypoint": "server.js"
     },
-    "practical-13": {
+    "practical-thirteen": {
       "root": "practical-13",
       "framework": "express",
       "entrypoint": "server.js"
     },
-    "practical-14": {
+    "practical-fourteen": {
       "root": "practical-14",
       "framework": "express",
       "entrypoint": "server.js"
     },
-    "practical-15": {
+    "practical-fifteen": {
       "root": "practical-15",
       "framework": "express",
       "entrypoint": "server.js"
@@ -113,126 +113,126 @@
     {
       "source": "/practical-05",
       "destination": {
-        "service": "practical-05",
+        "service": "practical-five",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-05/",
       "destination": {
-        "service": "practical-05",
+        "service": "practical-five",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-05/:path*",
       "destination": {
-        "service": "practical-05",
+        "service": "practical-five",
         "path": "/:path*"
       }
     },
     {
       "source": "/practical-06",
       "destination": {
-        "service": "practical-06",
+        "service": "practical-six",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-06/",
       "destination": {
-        "service": "practical-06",
+        "service": "practical-six",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-06/:path*",
       "destination": {
-        "service": "practical-06",
+        "service": "practical-six",
         "path": "/:path*"
       }
     },
     {
       "source": "/practical-07",
       "destination": {
-        "service": "practical-07",
+        "service": "practical-seven",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-07/",
       "destination": {
-        "service": "practical-07",
+        "service": "practical-seven",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-07/:path*",
       "destination": {
-        "service": "practical-07",
+        "service": "practical-seven",
         "path": "/:path*"
       }
     },
     {
       "source": "/practical-08",
       "destination": {
-        "service": "practical-08",
+        "service": "practical-eight",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-08/",
       "destination": {
-        "service": "practical-08",
+        "service": "practical-eight",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-08/:path*",
       "destination": {
-        "service": "practical-08",
+        "service": "practical-eight",
         "path": "/:path*"
       }
     },
     {
       "source": "/practical-09",
       "destination": {
-        "service": "practical-09",
+        "service": "practical-nine",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-09/",
       "destination": {
-        "service": "practical-09",
+        "service": "practical-nine",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-09/:path*",
       "destination": {
-        "service": "practical-09",
+        "service": "practical-nine",
         "path": "/:path*"
       }
     },
     {
       "source": "/practical-10",
       "destination": {
-        "service": "practical-10",
+        "service": "practical-ten",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-10/",
       "destination": {
-        "service": "practical-10",
+        "service": "practical-ten",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-10/:path*",
       "destination": {
-        "service": "practical-10",
+        "service": "practical-ten",
         "path": "/:path*"
       }
     },
@@ -267,63 +267,63 @@
     {
       "source": "/practical-13",
       "destination": {
-        "service": "practical-13",
+        "service": "practical-thirteen",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-13/",
       "destination": {
-        "service": "practical-13",
+        "service": "practical-thirteen",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-13/:path*",
       "destination": {
-        "service": "practical-13",
+        "service": "practical-thirteen",
         "path": "/:path*"
       }
     },
     {
       "source": "/practical-14",
       "destination": {
-        "service": "practical-14",
+        "service": "practical-fourteen",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-14/",
       "destination": {
-        "service": "practical-14",
+        "service": "practical-fourteen",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-14/:path*",
       "destination": {
-        "service": "practical-14",
+        "service": "practical-fourteen",
         "path": "/:path*"
       }
     },
     {
       "source": "/practical-15",
       "destination": {
-        "service": "practical-15",
+        "service": "practical-fifteen",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-15/",
       "destination": {
-        "service": "practical-15",
+        "service": "practical-fifteen",
         "path": "/index.html"
       }
     },
     {
       "source": "/practical-15/:path*",
       "destination": {
-        "service": "practical-15",
+        "service": "practical-fifteen",
         "path": "/:path*"
       }
     },
