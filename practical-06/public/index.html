@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuthGuard | User Authentication & Authorization</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-user-shield"></i>
+        <div>
+          <h1>AuthGuard <span>Security Portal</span></h1>
+          <p>JWT • Password Hashing • Role-Based Access Control</p>
+        </div>
+      </div>
+      <div class="student-tag">Shanvi (23BCON1740)</div>
+    </header>
+
+    <!-- Unauthenticated View: Auth Tabs -->
+    <div id="authSection" class="auth-card">
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tabLoginBtn">Sign In</button>
+        <button class="tab-btn" id="tabRegisterBtn">Register Account</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <h2>Sign In to Portal</h2>
+        <div class="hint-box">
+          <small><i class="fas fa-info-circle"></i> Demo Credentials: <strong>shanvi@jecrc.edu.in</strong> / <strong>password123</strong></small>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="student@jecrc.edu.in" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Authenticate</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form" style="display: none;">
+        <h2>Create Student Account</h2>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="e.g. Shanvi" required>
+        </div>
+        <div class="form-group">
+          <label>Student Roll Number</label>
+          <input type="text" id="regRoll" placeholder="e.g. 23BCON1740" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="e.g. user@jecrc.edu.in" required>
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="regRole">
+            <option value="Student" selected>Student</option>
+            <option value="Faculty">Faculty</option>
+            <option value="Administrator">Administrator</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="Minimum 6 characters" required>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-user-plus"></i> Register</button>
+      </form>
+
+      <div id="alertBox" class="alert-box" style="display: none;"></div>
+    </div>
+
+    <!-- Authenticated Protected View -->
+    <div id="dashboardSection" class="dashboard-card" style="display: none;">
+      <div class="dash-header">
+        <div>
+          <h2><i class="fas fa-shield-alt text-success"></i> Authorized Session Active</h2>
+          <p class="subtitle">Access granted via Bearer Token Authorization Header</p>
+        </div>
+        <button id="logoutBtn" class="btn btn-danger"><i class="fas fa-power-off"></i> Logout</button>
+      </div>
+
+      <div class="user-profile-grid">
+        <div class="profile-card">
+          <i class="fas fa-id-card-alt profile-icon"></i>
+          <h3 id="profileName">User Name</h3>
+          <p id="profileRoll" class="text-muted">Roll: 23BCON1740</p>
+          <span id="profileRole" class="badge">Student</span>
+          <div class="detail-row">
+            <span>Email:</span>
+            <strong id="profileEmail">email@jecrc.edu.in</strong>
+          </div>
+        </div>
+
+        <div class="token-card">
+          <h4><i class="fas fa-key"></i> Active Bearer Token</h4>
+          <textarea id="tokenDisplay" readonly rows="3"></textarea>
+          <button id="verifyProfileBtn" class="btn btn-secondary mt-2">
+            <i class="fas fa-sync"></i> Re-verify Protected API Route (/api/auth/profile)
+          </button>
+          <div id="apiResponse" class="api-output"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

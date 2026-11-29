@@ -1,0 +1,12 @@
+{
+  "name": "practical-06-auth-system",
+  "version": "1.0.0",
+  "description": "User Authentication & Authorization using Express and JWT/Crypto",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

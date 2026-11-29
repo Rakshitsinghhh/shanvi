@@ -1,0 +1,54 @@
+{
+  "info": {
+    "name": "JECRC Academic Course REST API",
+    "description": "Complete collection for Practical 07: RESTful APIs tested with Postman",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Get All Courses",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3007/api/courses"
+      }
+    },
+    {
+      "name": "2. Get Single Course by ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3007/api/courses/101"
+      }
+    },
+    {
+      "name": "3. Create Course",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"AI-705\",\n  \"title\": \"Generative AI Architectures\",\n  \"instructor\": \"Shanvi\",\n  \"credits\": 4\n}"
+        },
+        "url": "http://localhost:3007/api/courses"
+      }
+    },
+    {
+      "name": "4. Update Course",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"credits\": 4,\n  \"enrolled\": 85\n}"
+        },
+        "url": "http://localhost:3007/api/courses/101"
+      }
+    },
+    {
+      "name": "5. Delete Course",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3007/api/courses/103"
+      }
+    }
+  ]
+}

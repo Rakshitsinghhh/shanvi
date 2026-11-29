@@ -1,0 +1,8 @@
+{
+  "name": "practical-10-ai-chatbot",
+  "version": "1.0.0",
+  "description": "AI-powered Chatbot for JECRC University Website",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.18.2" }
+}

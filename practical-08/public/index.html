@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMS | JECRC Student Information Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-university"></i>
+        <div>
+          <h1>JECRC <span>Student Information System (SIMS)</span></h1>
+          <p>Database-Driven Academic Records Management</p>
+        </div>
+      </div>
+      <div class="student-tag">Shanvi (23BCON1740)</div>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <h3 id="statTotal">0</h3>
+        <p>Total Enrolled</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="statAvgCgpa">0.0</h3>
+        <p>Average CGPA</p>
+      </div>
+      <div class="stat-box">
+        <h3 id="statAttendance">0%</h3>
+        <p>Avg Attendance</p>
+      </div>
+    </div>
+
+    <!-- Student Registration Form -->
+    <section class="card form-card">
+      <h2><i class="fas fa-user-plus"></i> Enroll Student Record</h2>
+      <form id="studentForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Roll Number</label>
+            <input type="text" id="rollNo" placeholder="e.g. 23BCON1740" required>
+          </div>
+          <div class="form-group">
+            <label>Full Student Name</label>
+            <input type="text" id="name" placeholder="e.g. Shanvi" required>
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <select id="department">
+              <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+              <option value="AI & Data Science">AI & Data Science</option>
+              <option value="Information Technology">Information Technology</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Semester</label>
+            <input type="text" id="semester" value="VII" required>
+          </div>
+          <div class="form-group">
+            <label>CGPA</label>
+            <input type="number" step="0.1" id="cgpa" placeholder="9.2" required>
+          </div>
+          <div class="form-group">
+            <label>Attendance (%)</label>
+            <input type="number" id="attendance" placeholder="95" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Student Record</button>
+      </form>
+    </section>
+
+    <!-- Student Table Section -->
+    <section class="card table-card">
+      <div class="table-bar">
+        <h2><i class="fas fa-table"></i> Student Registry</h2>
+        <div class="filters">
+          <input type="text" id="searchInput" placeholder="Search roll no or name...">
+          <select id="deptFilter">
+            <option value="All">All Departments</option>
+            <option value="Computer Science & Engineering">CSE</option>
+            <option value="AI & Data Science">AI & DS</option>
+            <option value="Information Technology">IT</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Student Name</th>
+              <th>Department</th>
+              <th>Semester</th>
+              <th>CGPA</th>
+              <th>Attendance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTbody">
+            <!-- Dynamic Rows -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

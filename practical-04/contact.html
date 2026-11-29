@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JECRC TechPortal | Admissions & Validation Form</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><i class="fas fa-graduation-cap"></i> JECRC <span>TechPortal</span></a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link ">Home</a>
+        <a href="about.html" class="nav-link ">About</a>
+        <a href="courses.html" class="nav-link ">Courses</a>
+        <a href="contact.html" class="nav-link active">Admissions & Contact</a>
+      </div>
+      <div class="student-info">Shanvi | 23BCON1740</div>
+    </div>
+  </nav>
+
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Admissions & Contact Form</h1>
+      <p>Demonstration of comprehensive client-side regex form validation and error handling.</p>
+    </div>
+  </div>
+
+  <section class="content-section">
+    <div class="container form-container">
+      <form id="admissionForm" class="contact-card" novalidate>
+        <h2>Student Inquiry Application</h2>
+        <p class="subtitle">Please enter your details. All fields are rigorously validated via JavaScript.</p>
+
+        <!-- Full Name -->
+        <div class="form-group" id="group-name">
+          <label for="fullName">Full Name <span class="req">*</span></label>
+          <input type="text" id="fullName" placeholder="e.g. Shanvi">
+          <small class="error-msg">Name must contain at least 3 alphabetic characters.</small>
+        </div>
+
+        <!-- Roll Number -->
+        <div class="form-group" id="group-roll">
+          <label for="rollNo">Student Roll Number <span class="req">*</span></label>
+          <input type="text" id="rollNo" placeholder="e.g. 23BCON1740">
+          <small class="error-msg">Must be a valid roll format (e.g. 23BCON1740).</small>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group" id="group-email">
+          <label for="email">Email Address <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="e.g. student@jecrc.edu.in">
+          <small class="error-msg">Please enter a valid email address.</small>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group" id="group-phone">
+          <label for="phone">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="e.g. 9876543210 (10 digits)">
+          <small class="error-msg">Phone number must be exactly 10 digits.</small>
+        </div>
+
+        <!-- Course Selection -->
+        <div class="form-group" id="group-course">
+          <label for="courseSelect">Interested Course <span class="req">*</span></label>
+          <select id="courseSelect">
+            <option value="">-- Select Course --</option>
+            <option value="web-ai">Web Development Using AI</option>
+            <option value="cloud">Cloud Computing & Microservices</option>
+            <option value="deep-learning">Deep Learning & Generative Models</option>
+          </select>
+          <small class="error-msg">Please select an academic course.</small>
+        </div>
+
+        <!-- Message -->
+        <div class="form-group" id="group-message">
+          <label for="message">Statement of Purpose / Message <span class="req">*</span></label>
+          <textarea id="message" rows="4" placeholder="Briefly describe your academic interests (min 20 chars)..."></textarea>
+          <small class="error-msg">Message must be at least 20 characters.</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Submit Application</button>
+        <div id="successModal" class="success-banner" style="display: none;">
+          <i class="fas fa-check-circle"></i> Application verified and submitted successfully for <strong>Shanvi</strong>!
+        </div>
+      </form>
+    </div>
+  </section>
+
+  
+  <footer class="footer">
+    <div class="footer-container">
+      <p>© 2026 <strong>JECRC University</strong> TechPortal. All rights reserved.</p>
+      <p class="sub">Prepared by Shanvi (Roll: 23BCON1740) | Web Development Using AI Lab</p>
+    </div>
+  </footer>
+
+  <script src="validation.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduSphere AI | Capstone Full Stack Academic Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <i class="fas fa-graduation-cap"></i>
+        <h2>EduSphere <span>AI</span></h2>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" id="tabNotesBtn"><i class="fas fa-book-open"></i> AI Study Notes</button>
+        <button class="nav-item" id="tabQuizBtn"><i class="fas fa-question-circle"></i> AI Quiz Generator</button>
+        <button class="nav-item" id="tabProfileBtn"><i class="fas fa-user-circle"></i> Student Profile</button>
+      </nav>
+      <div class="sidebar-footer">
+        <p><strong>Shanvi</strong></p>
+        <small>23BCON1740 • VII Sem</small>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <header class="top-bar">
+        <h1>Capstone Full Stack <span>AI Platform</span></h1>
+        <div class="cloud-badge"><i class="fas fa-cloud"></i> Deployed • Cloud Ready</div>
+      </header>
+
+      <!-- Section 1: Notes & Summarizer -->
+      <section id="notesSection" class="content-panel">
+        <div class="panel-grid">
+          <div class="card form-card">
+            <h2><i class="fas fa-pen-alt"></i> Create Note with AI Summarizer</h2>
+            <form id="noteForm">
+              <div class="form-group">
+                <label>Note Title</label>
+                <input type="text" id="noteTitle" placeholder="e.g. Microservices & MongoDB Architecture" required>
+              </div>
+              <div class="form-group">
+                <label>Detailed Lecture Notes</label>
+                <textarea id="noteContent" rows="5" placeholder="Enter notes to automatically generate concise AI summaries..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fas fa-magic"></i> Summarize & Save</button>
+            </form>
+          </div>
+
+          <div class="card list-card">
+            <h2><i class="fas fa-folder-open"></i> Saved Knowledge Base</h2>
+            <div id="notesList" class="notes-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: AI Quiz -->
+      <section id="quizSection" class="content-panel" style="display: none;">
+        <div class="card">
+          <h2><i class="fas fa-brain"></i> Interactive AI Quiz Generator</h2>
+          <p class="subtitle">Enter any subject topic to synthesize multi-choice evaluation questions.</p>
+          <div class="quiz-controls">
+            <input type="text" id="quizTopic" placeholder="e.g. Generative AI Prompt Engineering">
+            <button id="genQuizBtn" class="btn btn-primary"><i class="fas fa-bolt"></i> Generate Quiz</button>
+          </div>
+          <div id="quizContainer" class="quiz-container"></div>
+        </div>
+      </section>
+
+      <!-- Section 3: Profile -->
+      <section id="profileSection" class="content-panel" style="display: none;">
+        <div class="card profile-card">
+          <i class="fas fa-user-graduate profile-avatar"></i>
+          <h2>Shanvi</h2>
+          <p class="roll">Roll Number: <strong>23BCON1740</strong></p>
+          <p class="dept">Department of Computer Science & Engineering</p>
+          <p class="univ">JECRC University, Jaipur | VII Semester</p>
+          <div class="metrics-row">
+            <div><h3>15 / 15</h3><p>Practicals Completed</p></div>
+            <div><h3>Full Stack</h3><p>Specialization</p></div>
+            <div><h3>Active</h3><p>Session 2026-27</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

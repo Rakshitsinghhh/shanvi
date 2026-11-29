@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J-Bot | JECRC University AI Campus Concierge</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="chat-container">
+    <header class="chat-header">
+      <div class="bot-info">
+        <div class="avatar"><i class="fas fa-robot"></i></div>
+        <div>
+          <h2>J-Bot AI Concierge</h2>
+          <p><span class="online-dot"></span> Online • JECRC University Assistant</p>
+        </div>
+      </div>
+      <div class="student-info">Shanvi (23BCON1740)</div>
+    </header>
+
+    <!-- Quick Suggestion Chips -->
+    <div class="quick-chips">
+      <button class="chip" onclick="askQuestion('What are the admission requirements?')">🎓 Admissions</button>
+      <button class="chip" onclick="askQuestion('Tell me about the engineering courses offered')">📚 Courses</button>
+      <button class="chip" onclick="askQuestion('When are the VII Semester final practical exams?')">📝 Exams</button>
+      <button class="chip" onclick="askQuestion('What are the campus placement records?')">💼 Placements</button>
+      <button class="chip" onclick="askQuestion('Tell me about hostel facilities')">🏢 Hostel</button>
+    </div>
+
+    <!-- Messages Window -->
+    <div class="chat-messages" id="messagesBox">
+      <div class="message bot">
+        <div class="bubble">
+          Hello! I'm <strong>J-Bot</strong>, your intelligent campus virtual assistant. How can I help you today?
+        </div>
+      </div>
+    </div>
+
+    <!-- Message Input -->
+    <form id="chatForm" class="chat-input-bar">
+      <input type="text" id="userInput" placeholder="Ask anything about JECRC University..." required autocomplete="off">
+      <button type="submit" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <script src="chat.js"></script>
+</body>
+</html>

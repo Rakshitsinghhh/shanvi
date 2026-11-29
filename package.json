@@ -1,0 +1,14 @@
+{
+  "name": "shanvi-web-dev-ai-practicals",
+  "version": "1.0.0",
+  "description": "All 15 Web Development Using AI Lab Practicals — Shanvi (23BCON1740)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "author": "Shanvi (23BCON1740)",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

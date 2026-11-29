@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: practical-13-cloud-deploy
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PLATFORM
+        value: Render Cloud

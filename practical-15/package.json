@@ -1,0 +1,8 @@
+{
+  "name": "practical-15-edusphere-ai",
+  "version": "1.0.0",
+  "description": "EduSphere AI: Complete Full Stack AI-enabled Academic Platform",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.18.2" }
+}

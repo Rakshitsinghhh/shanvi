@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniContent AI | Multi-Channel Content Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-feather-alt"></i>
+        <div>
+          <h1>OmniContent <span>AI Studio</span></h1>
+          <p>Multi-Channel Content Generation for Blogs, Emails & Social Media</p>
+        </div>
+      </div>
+      <div class="student-tag">Shanvi (23BCON1740) | JECRC University</div>
+    </header>
+
+    <div class="studio-layout">
+      <!-- Input Configuration -->
+      <section class="card config-card">
+        <h2><i class="fas fa-magic"></i> Content Settings</h2>
+        
+        <div class="form-group">
+          <label>Content Format</label>
+          <div class="format-chips" id="formatChips">
+            <button class="chip active" data-format="blog"><i class="fas fa-newspaper"></i> Blog Article</button>
+            <button class="chip" data-format="email"><i class="fas fa-envelope"></i> Formal Email</button>
+            <button class="chip" data-format="linkedin"><i class="fab fa-linkedin"></i> LinkedIn Post</button>
+            <button class="chip" data-format="tweet"><i class="fab fa-twitter"></i> X/Twitter Thread</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Topic / Subject</label>
+          <input type="text" id="topic" placeholder="e.g. The impact of Generative AI on Modern Web Development" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tone">Tone of Voice</label>
+            <select id="tone">
+              <option value="Professional & Authoritative" selected>Professional & Authoritative</option>
+              <option value="Engaging & Casual">Engaging & Casual</option>
+              <option value="Persuasive & Sales-Oriented">Persuasive & Sales-Oriented</option>
+              <option value="Academic & Technical">Academic & Technical</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="length">Target Length</label>
+            <select id="length">
+              <option value="Concise (150-250 words)">Concise (150-250 words)</option>
+              <option value="Standard (300-500 words)" selected>Standard (300-500 words)</option>
+              <option value="Long Form (600+ words)">Long Form (600+ words)</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="generateBtn" class="btn btn-primary"><i class="fas fa-sparkles"></i> Generate AI Content</button>
+      </section>
+
+      <!-- Content Output Window -->
+      <section class="card output-card">
+        <div class="output-header">
+          <h2><i class="fas fa-file-alt"></i> Generated Content</h2>
+          <div class="output-actions">
+            <span id="wordCountBadge" class="badge">0 words</span>
+            <button id="copyBtn" class="action-btn" title="Copy to clipboard"><i class="fas fa-copy"></i> Copy</button>
+          </div>
+        </div>
+        <div class="editor-area" id="outputContent" contenteditable="true">
+          <p class="placeholder-text">Configure your topic and click "Generate AI Content" to produce multi-channel marketing and editorial copy.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

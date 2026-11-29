@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RESTful API Explorer & Postman Docs</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-network-wired"></i>
+        <div>
+          <h1>REST API <span>Testing Console</span></h1>
+          <p>Live In-Browser API Tester • Postman Compatible Documentation</p>
+        </div>
+      </div>
+      <div class="student-tag">Shanvi (23BCON1740)</div>
+    </header>
+
+    <div class="grid">
+      <!-- Endpoint Controls -->
+      <div class="card endpoints-card">
+        <h2><i class="fas fa-terminal"></i> API Endpoints</h2>
+        <div class="endpoint-item">
+          <div class="ep-header">
+            <span class="badge get">GET</span>
+            <code>/api/courses</code>
+            <button class="btn btn-sm" onclick="testEndpoint('GET', '/api/courses')">Send</button>
+          </div>
+          <p>Fetch all available courses</p>
+        </div>
+
+        <div class="endpoint-item">
+          <div class="ep-header">
+            <span class="badge get">GET</span>
+            <code>/api/courses/101</code>
+            <button class="btn btn-sm" onclick="testEndpoint('GET', '/api/courses/101')">Send</button>
+          </div>
+          <p>Get single course details by ID</p>
+        </div>
+
+        <div class="endpoint-item">
+          <div class="ep-header">
+            <span class="badge post">POST</span>
+            <code>/api/courses</code>
+            <button class="btn btn-sm" onclick="testPost()">Send</button>
+          </div>
+          <p>Create course with JSON body payload</p>
+        </div>
+
+        <div class="endpoint-item">
+          <div class="ep-header">
+            <span class="badge put">PUT</span>
+            <code>/api/courses/101</code>
+            <button class="btn btn-sm" onclick="testPut()">Send</button>
+          </div>
+          <p>Update course credits or enrolled count</p>
+        </div>
+
+        <div class="endpoint-item">
+          <div class="ep-header">
+            <span class="badge delete">DELETE</span>
+            <code>/api/courses/103</code>
+            <button class="btn btn-sm" onclick="testEndpoint('DELETE', '/api/courses/103')">Send</button>
+          </div>
+          <p>Remove course from catalog</p>
+        </div>
+      </div>
+
+      <!-- Live Response Console -->
+      <div class="card console-card">
+        <div class="console-header">
+          <h2><i class="fas fa-satellite-dish"></i> HTTP Response Console</h2>
+          <span id="statusCode" class="status-badge">Waiting...</span>
+        </div>
+        <div class="code-box">
+          <pre id="responseJson">// Click "Send" on any endpoint to view live response output...</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function testEndpoint(method, url, body = null) {
+      const statusBadge = document.getElementById('statusCode');
+      const responseBox = document.getElementById('responseJson');
+      statusBadge.textContent = 'Executing...';
+      statusBadge.className = 'status-badge pending';
+
+      try {
+        const opts = { method };
+        if (body) {
+          opts.headers = { 'Content-Type': 'application/json' };
+          opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(url, opts);
+        const data = await res.json();
+
+        statusBadge.textContent = `${res.status} ${res.statusText}`;
+        statusBadge.className = `status-badge ${res.ok ? 'success' : 'error'}`;
+        responseBox.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        statusBadge.textContent = 'Error';
+        statusBadge.className = 'status-badge error';
+        responseBox.textContent = String(err);
+      }
+    }
+
+    function testPost() {
+      testEndpoint('POST', '/api/courses', {
+        code: 'AI-705',
+        title: 'Generative AI Applications',
+        instructor: 'Shanvi',
+        credits: 4
+      });
+    }
+
+    function testPut() {
+      testEndpoint('PUT', '/api/courses/101', {
+        credits: 4,
+        enrolled: 75
+      });
+    }
+  </script>
+</body>
+</html>

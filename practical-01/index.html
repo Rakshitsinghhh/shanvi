@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shanvi | Personal Portfolio (23BCON1740)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo"><span>Shanvi</span>.AI</a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-btn" title="Toggle Dark/Light Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="badge">👋 Welcome to my portfolio</div>
+        <h1 class="hero-title">Hi, I'm <span class="highlight">Shanvi</span></h1>
+        <h2 class="hero-subtitle">B.Tech CSE Student (Roll: 23BCON1740) & Full Stack AI Developer</h2>
+        <p class="hero-desc">
+          Passionate about building responsive, modern web applications empowered by Generative AI and scalable backend systems. Studying at JECRC University.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View Projects</a>
+          <a href="#contact" class="btn btn-secondary"><i class="fas fa-envelope"></i> Get In Touch</a>
+        </div>
+        <div class="social-links">
+          <a href="https://github.com" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="mailto:shanvi@example.com" title="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="avatar-card">
+          <div class="avatar-glow"></div>
+          <div class="avatar-inner">
+            <i class="fas fa-user-astronaut"></i>
+            <h3>Shanvi</h3>
+            <p>Roll No: 23BCON1740</p>
+            <div class="status-indicator">
+              <span class="dot"></span> Open to Collaborations
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <div class="section-container">
+      <h2 class="section-title">About <span>Me</span></h2>
+      <p class="section-subtitle">Get to know more about my background and education</p>
+      
+      <div class="about-grid">
+        <div class="about-card">
+          <i class="fas fa-university icon"></i>
+          <h3>Education</h3>
+          <p><strong>JECRC University</strong></p>
+          <p>B.Tech in Computer Science & Engineering</p>
+          <p>Semester: VII | Roll No: 23BCON1740</p>
+        </div>
+        <div class="about-card">
+          <i class="fas fa-robot icon"></i>
+          <h3>AI & Web Focus</h3>
+          <p>Specializing in integrating Generative AI APIs, modern responsive frontend architectures, and resilient backend microservices.</p>
+        </div>
+        <div class="about-card">
+          <i class="fas fa-award icon"></i>
+          <h3>Technical Philosophy</h3>
+          <p>Designing human-centric web applications with clean code, accessibility, high performance, and AI-assisted workflows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills">
+    <div class="section-container">
+      <h2 class="section-title">My <span>Skills</span></h2>
+      <p class="section-subtitle">Technologies and tools I work with daily</p>
+      
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
+          <div class="skill-bar">
+            <div class="skill-info"><span>HTML5 / Semantic Markup</span><span>95%</span></div>
+            <div class="progress"><div class="fill" style="width: 95%;"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-info"><span>CSS3 / Flexbox & Grid</span><span>90%</span></div>
+            <div class="progress"><div class="fill" style="width: 90%;"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-info"><span>JavaScript (ES6+)</span><span>85%</span></div>
+            <div class="progress"><div class="fill" style="width: 85%;"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-info"><span>Bootstrap 5 & Responsive UI</span><span>92%</span></div>
+            <div class="progress"><div class="fill" style="width: 92%;"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-category">
+          <h3><i class="fas fa-server"></i> Backend & AI</h3>
+          <div class="skill-bar">
+            <div class="skill-info"><span>Node.js & Express.js</span><span>88%</span></div>
+            <div class="progress"><div class="fill" style="width: 88%;"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-info"><span>MongoDB / Mongoose</span><span>84%</span></div>
+            <div class="progress"><div class="fill" style="width: 84%;"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-info"><span>RESTful API Architecture</span><span>90%</span></div>
+            <div class="progress"><div class="fill" style="width: 90%;"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-info"><span>Generative AI (Gemini / OpenAI API)</span><span>86%</span></div>
+            <div class="progress"><div class="fill" style="width: 86%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects">
+    <div class="section-container">
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+      <p class="section-subtitle">Recent applications built with modern web and AI tools</p>
+      
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-header">
+            <i class="fas fa-brain project-icon"></i>
+            <span class="project-tag">Full Stack AI</span>
+          </div>
+          <h3>EduSphere AI Platform</h3>
+          <p>An intelligent student academic assistant that summarizes lecture notes, generates custom revision flashcards, and evaluates interactive quizzes.</p>
+          <div class="project-tech">
+            <span>Node.js</span><span>Express</span><span>Gemini API</span><span>HTML5</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <i class="fas fa-database project-icon"></i>
+            <span class="project-tag">Database</span>
+          </div>
+          <h3>Student Management System</h3>
+          <p>Full-fledged academic record manager supporting real-time CRUD operations, search and filtering, and department analytics.</p>
+          <div class="project-tech">
+            <span>MongoDB</span><span>Express</span><span>JavaScript</span><span>Bootstrap</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-header">
+            <i class="fas fa-pen-nib project-icon"></i>
+            <span class="project-tag">AI Tool</span>
+          </div>
+          <h3>OmniContent Studio</h3>
+          <p>Multi-channel AI content generator that creates high-converting blog posts, marketing emails, and social media threads in seconds.</p>
+          <div class="project-tech">
+            <span>JavaScript</span><span>DOM API</span><span>CSS3</span><span>Prompt Engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="section-container">
+      <h2 class="section-title">Contact <span>Me</span></h2>
+      <p class="section-subtitle">Feel free to reach out for inquiries or collaborations</p>
+      
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <div class="info-item">
+            <i class="fas fa-user"></i>
+            <div>
+              <h4>Name</h4>
+              <p>Shanvi</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-id-badge"></i>
+            <div>
+              <h4>Roll Number</h4>
+              <p>23BCON1740</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <h4>University</h4>
+              <p>JECRC University, Jaipur, Rajasthan</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder="Your Email Address" required>
+          </div>
+          <div class="form-group">
+            <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+          <div id="formFeedback" class="form-feedback"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <p>© 2026 <strong>Shanvi</strong> (Roll No: 23BCON1740). All rights reserved.</p>
+      <p class="footer-sub">Web Development Using AI Lab File | VII Semester | JECRC University</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

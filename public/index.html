@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shanvi | Web Development Using AI — Lab Practicals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg:#0a0a0f;--surface:#12121a;--card:#1a1a26;--border:#2a2a3a;
+      --text:#e4e4ef;--muted:#8888aa;--accent:#6c5ce7;--accent2:#a855f7;
+      --green:#10b981;--blue:#3b82f6;--orange:#f59e0b;--pink:#ec4899;
+    }
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+    /* Hero */
+    .hero{text-align:center;padding:60px 20px 40px;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 50% 50%,rgba(108,92,231,.08) 0%,transparent 50%);animation:pulse 8s ease-in-out infinite}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+    .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(108,92,231,.12);border:1px solid rgba(108,92,231,.25);color:var(--accent2);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:600;margin-bottom:20px;letter-spacing:.5px}
+    .hero .badge i{font-size:.7rem}
+    .hero h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:800;line-height:1.2;margin-bottom:12px}
+    .hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hero p{color:var(--muted);max-width:550px;margin:0 auto;font-size:1rem;line-height:1.6}
+
+    /* Info Bar */
+    .info-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:24px;padding:0 20px 40px}
+    .info-chip{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);padding:10px 18px;border-radius:12px;font-size:.85rem;color:var(--muted)}
+    .info-chip i{color:var(--accent);font-size:.9rem}
+    .info-chip strong{color:var(--text);font-weight:600}
+
+    /* Grid */
+    .grid-wrapper{max-width:1200px;margin:0 auto;padding:0 20px 60px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+
+    /* Card */
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .3s ease;position:relative;overflow:hidden;cursor:pointer;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+    .card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 32px rgba(108,92,231,.12)}
+    .card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity .3s}
+    .card:hover::after{opacity:1}
+    .card-header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+    .card-num{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0}
+    .card-num.c1{background:rgba(108,92,231,.15);color:var(--accent)}
+    .card-num.c2{background:rgba(59,130,246,.15);color:var(--blue)}
+    .card-num.c3{background:rgba(16,185,129,.15);color:var(--green)}
+    .card-num.c4{background:rgba(236,72,153,.15);color:var(--pink)}
+    .card-num.c5{background:rgba(245,158,11,.15);color:var(--orange)}
+    .card-title{font-size:1rem;font-weight:700;line-height:1.3}
+    .card-desc{color:var(--muted);font-size:.84rem;line-height:1.55;flex:1;margin-bottom:14px}
+    .card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+    .tag{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);padding:3px 10px;border-radius:6px;font-size:.72rem;color:var(--muted);font-weight:500}
+    .card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border)}
+    .card-type{font-size:.75rem;font-weight:600;display:flex;align-items:center;gap:5px}
+    .card-type.static{color:var(--green)}
+    .card-type.fullstack{color:var(--blue)}
+    .card-link{font-size:.8rem;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:5px;transition:gap .2s}
+    .card:hover .card-link{gap:8px}
+
+    /* Footer */
+    footer{text-align:center;padding:40px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:.82rem}
+    footer strong{color:var(--text)}
+
+    @media(max-width:420px){.grid{grid-template-columns:1fr}.hero h1{font-size:1.6rem}}
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="badge"><i class="fas fa-circle"></i> JECRC University — VII Semester</div>
+    <h1>Web Development Using <span>AI Lab</span></h1>
+    <p>All 15 practicals by <strong>Shanvi</strong> (Roll No: <strong>23BCON1740</strong>). Click any card below to open the experiment.</p>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-chip"><i class="fas fa-user"></i> <strong>Shanvi</strong></div>
+    <div class="info-chip"><i class="fas fa-id-badge"></i> <strong>23BCON1740</strong></div>
+    <div class="info-chip"><i class="fas fa-graduation-cap"></i> B.Tech CSE — Semester VII</div>
+    <div class="info-chip"><i class="fas fa-flask"></i> <strong>15</strong> Experiments</div>
+  </div>
+
+  <div class="grid-wrapper">
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>Shanvi</strong> (Roll No: 23BCON1740) — Web Development Using AI Lab | JECRC University</p>
+  </footer>
+
+<script>
+const practicals = [
+  { num:'01', title:'Responsive Personal Portfolio Website', desc:'Modern portfolio with semantic HTML5, CSS3 Grid/Flexbox, and vanilla JS. AI-assisted responsive architecture and UI component design.', tags:['HTML5','CSS3','JavaScript','Responsive'], type:'static' },
+  { num:'02', title:'Responsive Startup Landing Page', desc:'AI enterprise startup "NovaFlow AI" landing page built with Bootstrap 5.3, responsive grid layouts, and custom CSS styling.', tags:['Bootstrap 5','Responsive','Landing Page'], type:'static' },
+  { num:'03', title:'Interactive JS & DOM Manipulation', desc:'Productivity board with DOM operations, event listeners, node creation, LocalStorage persistence, and AI-prompt task simulation.', tags:['JavaScript','DOM','LocalStorage','Events'], type:'static' },
+  { num:'04', title:'Multi-page Website with Forms & Validation', desc:'University tech portal with 4 pages, unified navigation, and full client-side regex form validation.', tags:['Multi-page','Forms','Regex','Navigation'], type:'static' },
+  { num:'05', title:'CRUD App — Node.js, Express & MongoDB', desc:'Full-stack product inventory CRUD app with RESTful routing, payload validation, search, and interactive front-end.', tags:['Node.js','Express','MongoDB','REST'], type:'fullstack' },
+  { num:'06', title:'User Authentication & Authorization', desc:'Secure auth system with SHA-256 password hashing, bearer tokens, protected routes, and role-based permissions.', tags:['Auth','Crypto','Tokens','RBAC'], type:'fullstack' },
+  { num:'07', title:'RESTful APIs with Postman Testing', desc:'REST API architecture with strict HTTP methods, status codes, in-browser tester, and Postman Collection export.', tags:['REST API','Postman','Express','CRUD'], type:'fullstack' },
+  { num:'08', title:'Database-driven Student Management', desc:'Student Information System with real-time records, search, branch filtering, CGPA/attendance analytics.', tags:['Database','CRUD','Analytics','Express'], type:'fullstack' },
+  { num:'09', title:'AI API Integration — Text Generation', desc:'Generative AI integration with Gemini/GPT-4o — summarization, code explanation, creative writing modes.', tags:['Gemini API','GPT-4o','AI','NLP'], type:'fullstack' },
+  { num:'10', title:'AI-powered College Chatbot', desc:'Campus virtual assistant "J-Bot" with NLP query routing, conversational bubbles, and quick-query chips.', tags:['Chatbot','NLP','AI','Express'], type:'fullstack' },
+  { num:'11', title:'AI Content Generation Suite', desc:'Multi-channel content generator for blogs, emails, LinkedIn posts, and Twitter threads with tone controls.', tags:['Content AI','Blog','Email','Social'], type:'static' },
+  { num:'12', title:'AI Image Generation & Captioning', desc:'Dual-mode AI studio — neural canvas diffusion rendering and vision captioning with scene classification.', tags:['Image AI','Diffusion','Vision','Canvas'], type:'static' },
+  { num:'13', title:'Full-Stack Cloud Deployment', desc:'Production deployment suite with Git, multi-cloud configs (Vercel, Render, Netlify), CI/CD, and health monitoring.', tags:['CI/CD','Vercel','Docker','GitHub Actions'], type:'fullstack' },
+  { num:'14', title:'Testing, Security & Debugging', desc:'QA suite with automated tests, security headers (CSP, HSTS), and AI code debugger for XSS vulnerabilities.', tags:['Testing','Security','XSS','Headers'], type:'fullstack' },
+  { num:'15', title:'Capstone — EduSphere AI Platform', desc:'Full-stack academic platform with AI note summarization, quiz flashcards, responsive dashboard navigation.', tags:['Capstone','Full Stack','AI','Dashboard'], type:'fullstack' }
+];
+
+const colors = ['c1','c2','c3','c4','c5'];
+const grid = document.getElementById('grid');
+
+practicals.forEach((p, i) => {
+  const c = colors[i % colors.length];
+  const typeLabel = p.type === 'fullstack' ? '<i class="fas fa-server"></i> Full-Stack' : '<i class="fas fa-file-code"></i> Static';
+  const typeClass = p.type;
+  const link = `/practical-${p.num}/`;
+
+  grid.innerHTML += `
+    <a class="card" href="${link}">
+      <div class="card-header">
+        <div class="card-num ${c}">${p.num}</div>
+        <div class="card-title">${p.title}</div>
+      </div>
+      <div class="card-desc">${p.desc}</div>
+      <div class="card-tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <div class="card-footer">
+        <span class="card-type ${typeClass}">${typeLabel}</span>
+        <span class="card-link">Open <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </a>`;
+});
+</script>
+</body>
+</html>

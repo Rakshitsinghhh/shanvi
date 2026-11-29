@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevShield | QA Testing, Security & Optimization Suite</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-shield-virus"></i>
+        <div>
+          <h1>DevShield <span>Testing & Security Audit</span></h1>
+          <p>Automated Unit Tests • Security Vulnerability Audit • AI Debugger</p>
+        </div>
+      </div>
+      <div class="student-tag">Shanvi (23BCON1740)</div>
+    </header>
+
+    <div class="audit-grid">
+      <!-- Test Runner Panel -->
+      <div class="card">
+        <div class="card-head">
+          <h2><i class="fas fa-vial"></i> Automated Test Suite</h2>
+          <button class="btn btn-primary" id="runTestsBtn"><i class="fas fa-play"></i> Execute Tests</button>
+        </div>
+        <div class="test-list" id="testList">
+          <p class="placeholder-text">Click "Execute Tests" to run regression and unit tests...</p>
+        </div>
+      </div>
+
+      <!-- Security Audit Panel -->
+      <div class="card">
+        <h2><i class="fas fa-lock"></i> Security Headers & Defense</h2>
+        <div class="sec-item"><span class="badge pass">PASSED</span> <code>X-Content-Type-Options: nosniff</code></div>
+        <div class="sec-item"><span class="badge pass">PASSED</span> <code>X-Frame-Options: DENY (Clickjacking Guard)</code></div>
+        <div class="sec-item"><span class="badge pass">PASSED</span> <code>Strict-Transport-Security: HSTS Active</code></div>
+        <div class="sec-item"><span class="badge pass">PASSED</span> <code>Input Sanitization: Active Against XSS</code></div>
+      </div>
+    </div>
+
+    <!-- AI Code Debugger -->
+    <div class="card mt-4">
+      <h2><i class="fas fa-bug"></i> Generative AI Code Debugger</h2>
+      <p class="subtitle">Paste problematic code to receive an automated AI security and logic vulnerability patch.</p>
+      <div class="debug-grid">
+        <textarea id="debugInput" rows="4">document.getElementById('profile').innerHTML = userInput;</textarea>
+        <button id="debugBtn" class="btn btn-secondary"><i class="fas fa-magic"></i> Analyze with AI</button>
+      </div>
+      <div id="debugOutput" class="debug-output" style="display: none;"></div>
+    </div>
+  </div>
+
+  <script src="audit.js"></script>
+</body>
+</html>

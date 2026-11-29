@@ -1,0 +1,39 @@
+:root {
+  --bg-dark: #0f172a;
+  --bg-card: #1e293b;
+  --primary: #38bdf8;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --success: #10b981;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { background: var(--bg-dark); color: var(--text); padding: 2rem 1.5rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+
+.header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+.logo { display: flex; align-items: center; gap: 0.8rem; }
+.logo i { font-size: 2.2rem; color: var(--primary); }
+.logo h1 { font-size: 1.6rem; }
+.logo h1 span { color: var(--primary); }
+.student-tag { background: var(--bg-card); border: 1px solid var(--border); padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; color: var(--text-muted); }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.mt-4 { margin-top: 1.5rem; }
+
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+.status-card { display: flex; align-items: center; gap: 1.2rem; }
+.status-icon { width: 50px; height: 50px; background: rgba(56, 189, 248, 0.15); color: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.status-icon.success { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+.status-card h4 { font-size: 0.85rem; color: var(--text-muted); }
+.status-card h2 { font-size: 1.4rem; margin: 0.2rem 0; }
+.status-card small { color: var(--text-muted); font-size: 0.75rem; }
+
+.file-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+.file-list li { background: var(--bg-dark); border: 1px solid var(--border); padding: 0.7rem 1rem; border-radius: 6px; font-size: 0.9rem; }
+.file-list code { color: var(--primary); font-family: monospace; font-weight: bold; margin-right: 0.4rem; }
+
+.btn { padding: 0.6rem 1.2rem; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; background: var(--primary); color: #0f172a; display: inline-flex; align-items: center; gap: 0.4rem; }
+.code-box { background: #000; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; font-family: monospace; font-size: 0.8rem; color: #10b981; min-height: 200px; }

@@ -1,0 +1,12 @@
+{
+  "name": "practical-05-crud-app",
+  "version": "1.0.0",
+  "description": "CRUD Web App using Node.js, Express.js, and MongoDB with fallback",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

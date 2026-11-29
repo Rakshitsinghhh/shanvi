@@ -1,0 +1,8 @@
+{
+  "name": "practical-14-testing-security",
+  "version": "1.0.0",
+  "description": "Testing, Debugging, Optimization and Security Analysis with AI Tools",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.18.2" }
+}

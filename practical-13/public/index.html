@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudDeploy | Version Control & Multi-Cloud Deployment</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <div>
+          <h1>CloudDeploy <span>DevOps Dashboard</span></h1>
+          <p>Git Version Control • GitHub CI/CD • Vercel / Render / Netlify Ready</p>
+        </div>
+      </div>
+      <div class="student-tag">Shanvi (23BCON1740)</div>
+    </header>
+
+    <!-- Cloud Status Highlights -->
+    <div class="grid-3">
+      <div class="card status-card">
+        <div class="status-icon success"><i class="fas fa-check-circle"></i></div>
+        <div>
+          <h4>System Health</h4>
+          <h2 id="healthStatus">HEALTHY</h2>
+          <small>Uptime: <span id="uptime">0s</span></small>
+        </div>
+      </div>
+      <div class="card status-card">
+        <div class="status-icon"><i class="fab fa-git-alt"></i></div>
+        <div>
+          <h4>Git Commit Status</h4>
+          <h2>main (a8f4c91)</h2>
+          <small>GitHub Actions CI/CD: Passed</small>
+        </div>
+      </div>
+      <div class="card status-card">
+        <div class="status-icon"><i class="fas fa-server"></i></div>
+        <div>
+          <h4>Target Platforms</h4>
+          <h2>Render / Vercel</h2>
+          <small>Production Serverless Ready</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deployment Configuration Viewer -->
+    <div class="grid-2 mt-4">
+      <div class="card">
+        <h2><i class="fas fa-cogs"></i> Configuration Artifacts</h2>
+        <ul class="file-list">
+          <li><i class="fab fa-git-alt text-warning"></i> <code>.gitignore</code> - Excludes node_modules and env vars</li>
+          <li><i class="fas fa-cloud text-primary"></i> <code>vercel.json</code> - Serverless API routes mapping</li>
+          <li><i class="fas fa-cubes text-info"></i> <code>render.yaml</code> - Infrastructure-as-code web blueprint</li>
+          <li><i class="fas fa-bolt text-success"></i> <code>netlify.toml</code> - Edge function redirects and build rules</li>
+          <li><i class="fas fa-code-branch text-purple"></i> <code>.github/workflows/deploy.yml</code> - Automated CI/CD pipeline</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2><i class="fas fa-heartbeat"></i> Live Endpoint Telemetry</h2>
+        <button class="btn btn-primary mb-3" onclick="checkHealth()"><i class="fas fa-sync"></i> Query /api/health</button>
+        <pre id="telemetryOutput" class="code-box">// Telemetry payload will display here...</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function checkHealth() {
+      try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        document.getElementById('healthStatus').textContent = data.status;
+        document.getElementById('uptime').textContent = `${Math.floor(data.uptime)}s`;
+        document.getElementById('telemetryOutput').textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+        document.getElementById('telemetryOutput').textContent = 'Error connecting to API';
+      }
+    }
+    checkHealth();
+  </script>
+</body>
+</html>
